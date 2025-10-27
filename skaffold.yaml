@@ -857,6 +857,7 @@ build:
       requires:
         - image: local-skaffold/gardener-extension-provider-local
           alias: IMG
+  platforms: ["linux/arm64"]
   insecureRegistries:
     - garden.local.gardener.cloud:5001
   tagPolicy:
@@ -1568,6 +1569,7 @@ build:
               - dev-setup/gardenlet/base/generate-patch-gardenlet.sh
               - image
               - gardener-node-agent
+  platforms: ["linux/arm64"]
   insecureRegistries:
     - garden.local.gardener.cloud:5001
   tagPolicy:
@@ -1758,6 +1760,7 @@ build:
         dependencies:
           paths:
             - charts/gardener/admission-local/charts/application
+  platforms: ["linux/arm64"]
   tagPolicy:
     customTemplate:
       template: '{{.version}}-{{.sha}}'

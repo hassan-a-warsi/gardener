@@ -1,0 +1,10 @@
+apiVersion: seedmanagement.gardener.cloud/v1alpha1
+kind: Gardenlet
+metadata:
+  name: local
+  namespace: garden
+spec:
+  deployment:
+    helm:
+      ociRepository:
+        ref: garden.local.gardener.cloud:5001/local-skaffold_gardenlet_chart:v1.116.0-dev-95d6bd2f53

@@ -392,7 +392,11 @@ gardenlet-kind2-down: $(SKAFFOLD) $(HELM) $(KUBECTL)
 # operator-{up,dev,debug,down}
 operator-%: export SKAFFOLD_FILENAME = skaffold-operator.yaml
 operator-up: $(SKAFFOLD) $(HELM) $(KUBECTL)
+<<<<<<< HEAD
 	./dev-setup/operator.sh up
+=======
+	$(SKAFFOLD) run --cache-artifacts=$(shell ./hack/get-skaffold-cache-artifacts.sh) --kubeconfig=/Users/hassanwarsi/Desktop/parallax-protocol/gardener/repos/gardener/example/gardener-local/kind/ha-multi-zone/kubeconfig
+>>>>>>> c71331462e (test)
 operator-dev: $(SKAFFOLD) $(HELM) $(KUBECTL)
 	./dev-setup/operator.sh dev
 operator-debug: $(SKAFFOLD) $(HELM) $(KUBECTL)
@@ -421,10 +425,21 @@ seed-down: $(SKAFFOLD) $(HELM) $(KUBECTL)
 operator-seed-%: export SKAFFOLD_FILENAME = skaffold-seed.yaml
 operator-seed-up: SKAFFOLD_MODE=run
 operator-seed-dev: SKAFFOLD_MODE=dev
+<<<<<<< HEAD
 operator-seed-dev: export SKAFFOLD_PROFILE=dev
 operator-seed-up operator-seed-dev: $(SKAFFOLD) $(HELM) $(KUBECTL) operator-up garden-up seed-up
 	TIMEOUT=900 ./hack/usage/wait-for.sh garden local VirtualGardenAPIServerAvailable RuntimeComponentsHealthy VirtualComponentsHealthy
 operator-seed-down: $(SKAFFOLD) $(HELM) $(KUBECTL) seed-down garden-down
+=======
+operator-seed-dev: SKAFFOLD_PROFILE=operator,operator-dev
+operator-seed-up operator-seed-dev: $(SKAFFOLD) $(HELM) $(KUBECTL) operator-up
+	$(SKAFFOLD) run -m garden -f=skaffold-operator-garden.yaml --kubeconfig=/Users/hassanwarsi/Desktop/parallax-protocol/gardener/repos/gardener/example/gardener-local/kind/ha-multi-zone/kubeconfig  -v debug
+	$(SKAFFOLD) run -m garden-config -f=skaffold-operator-garden.yaml --kubeconfig=virtual-garden -v debug \
+		--status-check=false --platform="linux/$(SYSTEM_ARCH)" 	# deployments don't exist in virtual-garden, see https://skaffold.dev/docs/status-check/; nodes don't exist in virtual-garden, ensure skaffold use the host architecture instead of amd64, see https://skaffold.dev/docs/workflows/handling-platforms/
+	$(SKAFFOLD) $(SKAFFOLD_MODE) -m gardenlet -p $(SKAFFOLD_PROFILE) -f=skaffold.yaml --kubeconfig=virtual-garden \
+		--cache-artifacts=$(shell ./hack/get-skaffold-cache-artifacts.sh) \
+		--status-check=false --platform="linux/$(SYSTEM_ARCH)" 	# deployments don't exist in virtual-garden, see https://skaffold.dev/docs/status-check/; nodes don't exist in virtual-garden, ensure skaffold use the host architecture instead of amd64, see https://skaffold.dev/docs/workflows/handling-platforms/
+>>>>>>> c71331462e (test)
 
 # gardenadm-{up,down}
 gardenadm-%: export SKAFFOLD_FILENAME = skaffold-gardenadm.yaml

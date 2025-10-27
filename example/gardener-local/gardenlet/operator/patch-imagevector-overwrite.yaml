@@ -1,0 +1,18 @@
+apiVersion: seedmanagement.gardener.cloud/v1alpha1
+kind: Gardenlet
+metadata:
+  name: local
+  namespace: garden
+spec:
+  deployment:
+    imageVectorOverwrite: |-
+      images:
+        - name: gardener-resource-manager
+          repository: garden.local.gardener.cloud:5001/local-skaffold_gardener-resource-manager
+          tag: v1.116.0-dev-95d6bd2f53
+        - name: gardener-node-agent
+          repository: garden.local.gardener.cloud:5001/local-skaffold_gardener-node-agent
+          tag: v1.116.0-dev-95d6bd2f53
+        - name: gardenlet
+          repository: garden.local.gardener.cloud:5001/local-skaffold_gardenlet
+          tag: v1.116.0-dev-95d6bd2f53
